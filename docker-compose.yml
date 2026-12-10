@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: mechastra_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: mechastra
+      POSTGRES_PASSWORD: industrial_secure_password_2026
+      POSTGRES_DB: mechastra_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api:
+    build: .
+    container_name: mechastra_api
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql+psycopg2://mechastra:industrial_secure_password_2026@db:5432/mechastra_db
+      - SECRET_KEY=mechastra-production-secret-key-2026
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+    depends_on:
+      - db
+    volumes:
+      - ./storage:/app/storage
+
+volumes:
+  postgres_data:
+
