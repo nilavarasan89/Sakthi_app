@@ -1,0 +1,11 @@
+.venv/
+venv/
+.env
+*.pyc
+__pycache__/
+.pytest_cache/
+mechastra.db
+node_modules/
+storage/documents/DOC-*
+storage/qr_codes/LATHE*
+storage/qr_codes/MILL*

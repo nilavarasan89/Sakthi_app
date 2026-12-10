@@ -1,0 +1,12 @@
+{
+  "name": "mechastra-backend",
+  "version": "2.0.0",
+  "description": "MECHASTRA FastAPI Industrial AI Backend (npm wrapper for Python uvicorn)",
+  "private": true,
+  "scripts": {
+    "dev": ".\\.venv\\Scripts\\python.exe -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload",
+    "start": ".\\.venv\\Scripts\\python.exe -m uvicorn app.main:app --host 0.0.0.0 --port 8000",
+    "test": ".\\.venv\\Scripts\\python.exe -m pytest tests -v",
+    "seed": ".\\.venv\\Scripts\\python.exe -c \"from app.db.session import engine, Base, SessionLocal; from app.db.seed_data import seed_database; Base.metadata.create_all(bind=engine); db = SessionLocal(); seed_database(db); db.close(); print('SEED_OK')\""
+  }
+}

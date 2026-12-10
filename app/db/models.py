@@ -4,14 +4,14 @@ from sqlalchemy import (
     Numeric, JSON, Boolean
 )
 from sqlalchemy.orm import relationship
-from app.db.session import Base
+from app.db.session import Base, PGVECTOR_ENABLED
 from app.core.config import settings
 
 def utc_now():
     return datetime.now(timezone.utc).replace(tzinfo=None)
 
-# Use native pgvector Vector(384) when DATABASE_URL points to PostgreSQL, JSON fallback on SQLite
-if settings.DATABASE_URL.startswith("postgresql"):
+# Use native pgvector Vector(384) when PostgreSQL + pgvector is active, JSON fallback otherwise
+if settings.DATABASE_URL.startswith("postgresql") and PGVECTOR_ENABLED:
     from pgvector.sqlalchemy import Vector
     EMBEDDING_COLUMN_TYPE = Vector(384)
 else:

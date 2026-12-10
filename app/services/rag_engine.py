@@ -99,7 +99,7 @@ class RagEngine:
         scored_chunks: List[Tuple[float, DocumentChunk]] = []
 
         for chk in active_chunks:
-            if chk.embedding:
+            if chk.embedding is not None and len(chk.embedding) > 0:
                 vec_sim = embedding_service.cosine_similarity(query_embedding, chk.embedding)
                 content_lower = chk.content.lower()
                 chunk_terms = set(re.findall(r'\b[a-zA-Z0-9_-]{3,}\b', content_lower))

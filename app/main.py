@@ -5,7 +5,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse
 from app.core.config import settings
-from app.db.session import engine, Base, SessionLocal
+from app.db.session import engine, Base, SessionLocal, PGVECTOR_ENABLED
 from app.db.seed_data import seed_database
 from app.api.v1 import (
     auth, machines, documents, ai, troubleshooting, maintenance
@@ -184,12 +184,16 @@ def api_info():
 @app.get(f"{settings.API_V1_STR}/health")
 def health_check():
     llm_mode = "openai" if settings.OPENAI_API_KEY else ("gemini" if settings.GEMINI_API_KEY else "db_rag_synthesizer")
+    if settings.DATABASE_URL.startswith("postgresql"):
+        db_mode = "postgresql+pgvector" if PGVECTOR_ENABLED else "postgresql+json"
+    else:
+        db_mode = "sqlite"
     return {
         "status": "HEALTHY",
         "system": "MECHASTRA Backend",
         "rag_engine": "ACTIVE",
         "llm_provider": llm_mode,
-        "database_backend": "postgresql+pgvector" if settings.DATABASE_URL.startswith("postgresql") else "sqlite",
+        "database_backend": db_mode,
         "knowledge_graph": "ONLINE",
         "supported_languages": ["en", "ta", "hi", "de", "es"]
     }
